@@ -1,628 +1,477 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Year 2027 | От Ильзары</title>
-  
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Year 2027 | От Ильзары</title>
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-body {
-  font-family: 'Montserrat', sans-serif;
-  background: #090018;
-  color: white;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(circle at 15% 20%, #6d1b9e 0%, transparent 35%),
-    radial-gradient(circle at 85% 75%, #c21870 0%, transparent 35%),
-    linear-gradient(135deg, #090018, #17002f, #080019);
-}
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #10051f, #281044, #521b62);
+      overflow-x: hidden;
+    }
 
-.screen {
-  min-height: 100vh;
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 35px 20px;
-  animation: appear .7s ease;
-}
+    .screen {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 22px;
+      position: relative;
+      z-index: 2;
+      animation: appear 0.8s ease;
+    }
 
-.screen.active { display: flex; }
+    .screen.active {
+      display: flex;
+    }
 
-@keyframes appear {
-  from { opacity: 0; transform: scale(.85) translateY(20px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
+    h1 {
+      font-size: clamp(42px, 10vw, 76px);
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #fff1b8, #ffb5dc, #fff1b8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
 
-h1 {
-  font-size: clamp(42px, 10vw, 85px);
-  font-weight: 900;
-  background: linear-gradient(90deg,#fff,#ffd66b,#ff70c5,#fff);
-  background-size: 250%;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: shine 4s linear infinite;
-}
+    h2 {
+      font-size: clamp(25px, 6vw, 38px);
+      margin-bottom: 20px;
+      color: #ffe6f5;
+    }
 
-@keyframes shine {
-  to { background-position: 250%; }
-}
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 520px;
+      color: #f3e6f7;
+      margin-bottom: 20px;
+    }
 
-h2 {
-  font-size: clamp(27px, 6vw, 43px);
-  margin-bottom: 20px;
-}
+    .subtitle {
+      font-size: 17px;
+      letter-spacing: 3px;
+      color: #e8c9ed;
+      margin-bottom: 35px;
+    }
 
-p {
-  line-height: 1.7;
-  color: #e9d9f8;
-  max-width: 550px;
-  margin: 12px auto;
-}
+    button {
+      border: none;
+      padding: 15px 30px;
+      border-radius: 40px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #35113e;
+      background: linear-gradient(90deg, #ffe7a3, #ffb9dc);
+      cursor: pointer;
+      box-shadow: 0 0 25px #ffb9dc55;
+      transition: 0.3s;
+      margin-top: 12px;
+    }
 
-button {
-  border: none;
-  padding: 16px 28px;
-  border-radius: 50px;
-  color: #24002e;
-  background: linear-gradient(100deg,#ffdc75,#ff86ca);
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  margin-top: 25px;
-  box-shadow: 0 0 25px #ff71c777;
-  transition: .25s;
-}
+    button:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 35px #ffb9dc99;
+    }
 
-button:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 40px #ff71c7;
-}
+    input {
+      width: min(320px, 90%);
+      padding: 16px 20px;
+      border-radius: 30px;
+      border: 1px solid #ffffff55;
+      outline: none;
+      background: #ffffff15;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
 
-button:active { transform: scale(.94); }
+    input::placeholder {
+      color: #d8bfdc;
+    }
 
-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
+    .gold {
+      color: #ffe6a3;
+      font-weight: 700;
+    }
 
-.small {
-  font-size: 12px;
-  color: #c8a8e0;
-  margin-top: 25px;
-}
+    .name-result {
+      font-size: clamp(30px, 8vw, 48px);
+      font-weight: 800;
+      color: #ffe6a3;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
 
-.emoji {
-  font-size: 75px;
-  margin: 15px;
-  filter: drop-shadow(0 0 20px #ffb5e8);
-}
+    .prediction {
+      max-width: 500px;
+      padding: 28px 24px;
+      border: 1px solid #ffffff35;
+      border-radius: 25px;
+      background: #ffffff12;
+      box-shadow: 0 0 35px #d98cff20;
+      margin: 15px 0;
+    }
 
-.glass {
-  width: min(100%, 480px);
-  padding: 30px 23px;
-  border: 1px solid #ffffff35;
-  border-radius: 28px;
-  background: #ffffff12;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 0 50px #a900ff22;
-}
+    .scanner {
+      width: 180px;
+      height: 180px;
+      border: 2px solid #ffc7e8;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin: 25px;
+      box-shadow: 0 0 35px #ffb9dc66;
+      overflow: hidden;
+    }
 
-input {
-  width: 100%;
-  padding: 17px;
-  border-radius: 15px;
-  border: 1px solid #ffb4ed;
-  background: #ffffff12;
-  color: white;
-  font-size: 16px;
-  outline: none;
-  margin-top: 20px;
-  text-align: center;
-}
+    .scanner::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: #ffe6a3;
+      box-shadow: 0 0 15px #ffe6a3;
+      animation: scan 2s linear infinite;
+    }
 
-input::placeholder { color: #c8a8d8; }
+    .scanner span {
+      font-size: 45px;
+    }
 
-#meaning {
-  margin-top: 20px;
-  color: #ffdb8b;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
+    .hold-button {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
 
-.source-link {
-  display: inline-block;
-  margin-top: 12px;
-  color: #ffb8e8;
-  font-size: 12px;
-}
+    .progress {
+      width: min(280px, 80%);
+      height: 8px;
+      background: #ffffff25;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 20px;
+    }
 
-.scanner {
-  width: 220px;
-  height: 220px;
-  border: 2px solid #ff8bdf;
-  border-radius: 50%;
-  margin: 30px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 85px;
-  position: relative;
-  background: #e500ff0c;
-  box-shadow: 0 0 30px #e500ff55, inset 0 0 30px #e500ff33;
-  touch-action: none;
-  user-select: none;
-}
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #ffb9dc, #ffe6a3);
+      transition: width 0.1s linear;
+    }
 
-.scanner.scanning {
-  animation: pulse .6s infinite alternate;
-}
+    .firework {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: explode 1.5s ease-out forwards;
+    }
 
-@keyframes pulse {
-  from { box-shadow: 0 0 20px #ff54db; }
-  to { box-shadow: 0 0 65px #ff54db, inset 0 0 40px #ff54db; }
-}
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #ffffff88 50%, transparent),
+        radial-gradient(2px 2px at 40% 80%, #ffffff99 50%, transparent),
+        radial-gradient(2px 2px at 85% 65%, #ffffff77 50%, transparent),
+        radial-gradient(2px 2px at 10% 75%, #ffffff88 50%, transparent);
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
 
-.scan-line {
-  position: absolute;
-  left: 10%;
-  width: 80%;
-  height: 3px;
-  background: #fff;
-  box-shadow: 0 0 15px #ff7cde;
-  top: 20%;
-  opacity: 0;
-}
+    .signature {
+      color: #ffe6a3;
+      font-weight: 700;
+      margin-top: 25px;
+    }
 
-.scanning .scan-line {
-  opacity: 1;
-  animation: scan 1.4s linear infinite alternate;
-}
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-@keyframes scan {
-  from { top: 15%; }
-  to { top: 85%; }
-}
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
 
-.progress {
-  width: 100%;
-  height: 9px;
-  background: #ffffff20;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-top: 20px;
-}
+    @keyframes twinkle {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
 
-#bar {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg,#ff70c5,#ffe18a);
-  transition: width .1s linear;
-}
+    @keyframes explode {
+      from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+      }
+    }
 
-#particles {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  overflow: hidden;
-}
-
-.particle {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  animation: explode 1.2s ease-out forwards;
-}
-
-@keyframes explode {
-  from { transform: translate(0,0) scale(1); opacity: 1; }
-  to { transform: translate(var(--x),var(--y)) scale(0); opacity: 0; }
-}
-
-.final-card {
-  border: 1px solid #ffd77b;
-  padding: 25px;
-  border-radius: 25px;
-  background: #ffffff12;
-  margin-top: 20px;
-}
-
-footer {
-  margin-top: 30px;
-  font-size: 13px;
-  color: #d6b5e9;
-}
-</style>
+    @media (max-width: 480px) {
+      p { font-size: 15px; }
+      .screen { padding: 24px 18px; }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="stars"></div>
 
-<div id="particles"></div>
+  <!-- Экран 1 -->
+  <section class="screen active" id="screen1">
+    <div class="subtitle">A LITTLE MAGIC FOR YOU</div>
+    <h1>NEW YEAR<br>2027</h1>
+    <p>Один маленький момент, который сделает начало года немного волшебнее.</p>
+    <button onclick="nextScreen(2)">Открыть поздравление</button>
+  </section>
 
-<!-- ПЕРВЫЙ ЭКРАН -->
-<section class="screen active" id="s1">
-  <div class="emoji">✨🎆</div>
-  <p>СПЕЦИАЛЬНОЕ НОВОГОДНЕЕ ПОСЛАНИЕ</p>
-  <h1>2027</h1>
-  <h2>Новая глава начинается</h2>
-  <p>Впереди целый год. И кто знает, сколько невероятного он приготовил?</p>
-  <button onclick="go(2)">Открыть послание ✨</button>
-  <div class="small">A little magic is waiting for you...</div>
-</section>
+  <!-- Экран 2 -->
+  <section class="screen" id="screen2">
+    <h2>С наступающим Новым годом!</h2>
+    <p>
+      Новый год — это ещё одна глава, которую только предстоит написать.
+      Новые события, неожиданные встречи, интересные возможности и маленькие чудеса.
+    </p>
+    <p>Но сначала давайте познакомимся.</p>
+    <button onclick="nextScreen(3)">Продолжить</button>
+  </section>
 
-<!-- ВТОРОЙ ЭКРАН -->
-<section class="screen" id="s2">
-  <div class="emoji">🎄</div>
-  <h2>Но сначала...</h2>
-  <p>Прежде чем получить своё новогоднее поздравление, давай узнаем кое-что интересное.</p>
-  <p>У нас для тебя есть небольшая игра.</p>
-  <button onclick="go(3)">Начать ✨</button>
-</section>
-
-<!-- ТРЕТИЙ ЭКРАН -->
-<section class="screen" id="s3">
-  <div class="glass">
-    <div class="emoji">🔮</div>
+  <!-- Экран 3 -->
+  <section class="screen" id="screen3">
     <h2>Как вас зовут?</h2>
-    <p>Напишите своё имя, и мы попробуем узнать его значение в интернете.</p>
+    <p>Напишите своё имя</p>
 
     <input
+      type="text"
       id="nameInput"
-      maxlength="35"
-      placeholder="Введите ваше имя"
+      placeholder="Ваше имя..."
+      maxlength="40"
       autocomplete="given-name"
     >
 
-    <button id="searchButton" onclick="findName()">
-      Узнать значение имени
+    <button onclick="showName()">Продолжить</button>
+
+    <div id="nameGreeting" style="display:none;">
+      <div class="name-result" id="displayName"></div>
+      <p>Такое красивое имя!</p>
+      <p>Давайте посмотрим, что вас может ожидать в 2027 году.</p>
+      <button onclick="nextScreen(4)">Посмотреть</button>
+    </div>
+  </section>
+
+  <!-- Экран 4 -->
+  <section class="screen" id="screen4">
+    <h2>Небольшая проверка...</h2>
+    <p>Удерживайте кнопку, чтобы запустить новогодний сканер предсказаний.</p>
+
+    <div class="scanner">
+      <span>✦</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <button class="hold-button" id="holdButton">
+      Удерживайте
     </button>
 
-    <div id="meaning" aria-live="polite"></div>
-    <a id="sourceLink" class="source-link" target="_blank" rel="noopener" hidden>
-      Посмотреть источник
-    </a>
+    <p id="scanText">Ожидание запуска...</p>
+  </section>
 
-    <button id="continueName" style="display:none" onclick="go(4)">
-      Продолжить →
-    </button>
-  </div>
-</section>
+  <!-- Экран 5 -->
+  <section class="screen" id="screen5">
+    <h2>Ваше предсказание на 2027 год</h2>
+    <p id="predictionText" class="prediction"></p>
+    <p>Пусть этот год принесёт вам много хорошего.</p>
+    <button onclick="nextScreen(6)">Завершить</button>
+  </section>
 
-<!-- ЧЕТВЁРТЫЙ ЭКРАН -->
-<section class="screen" id="s4">
-  <div class="emoji">☝️✨</div>
-  <h2>Маленькая проверка...</h2>
-  <p>Приложите палец к кругу и удерживайте его, пока идёт сканирование.</p>
-
-  <div class="scanner" id="scanner">
-    <span>☝️</span>
-    <div class="scan-line"></div>
-  </div>
-
-  <p id="scanText">Ожидание прикосновения...</p>
-  <div class="progress"><div id="bar"></div></div>
-  <p class="small">Удерживайте палец примерно 3 секунды</p>
-</section>
-
-<!-- ПЯТЫЙ ЭКРАН -->
-<section class="screen" id="s5">
-  <div class="emoji">🌟🔮</div>
-  <h2 id="resultTitle">Результаты готовы!</h2>
-
-  <div class="glass">
-    <p id="resultMessage"></p>
-    <p id="finalWish"></p>
-  </div>
-
-  <button onclick="go(6)">Получить поздравление 🎆</button>
-</section>
-
-<!-- ШЕСТОЙ ЭКРАН -->
-<section class="screen" id="s6">
-  <div class="emoji">💌</div>
-  <p>И наконец, самое главное...</p>
-  <h1>С Новым годом!</h1>
-
-  <div class="final-card">
-    <h2>Пусть 2027 будет особенным!</h2>
-
+  <!-- Экран 6 -->
+  <section class="screen" id="screen6">
+    <div class="subtitle">HAPPY NEW YEAR</div>
+    <h1>2027</h1>
+    <h2>С Новым годом!</h2>
     <p>
-      Желаю вам побольше счастливых моментов,
-      искренних улыбок, новых возможностей
-      и людей, рядом с которыми можно быть собой.
+      Пусть в новом году будет больше поводов улыбаться,
+      смелости для новых начинаний, интересных открытий
+      и людей, рядом с которыми хорошо.
     </p>
+    <p>Пусть задуманное постепенно становится реальностью.</p>
+    <div class="signature">С любовью, Ильзара ♡</div>
+  </section>
 
-    <p>
-      Пусть мечты постепенно становятся планами,
-      планы превращаются в достижения,
-      а каждый новый день приносит что-то хорошее.
-    </p>
+  <script>
+    let currentScreen = 1;
+    let userName = "";
+    let scanTimer = null;
+    let scanProgress = 0;
 
-    <p>Пусть этот год удивит вас только приятными событиями!</p>
-  </div>
+    const predictions = [
+      "В 2027 году вас может ждать неожиданная возможность. Не бойтесь пробовать что-то новое.",
+      "Этот год станет временем интересных знакомств и приятных воспоминаний.",
+      "Вас ждёт год маленьких побед, которые постепенно приведут к чему-то большому.",
+      "В 2027 году у вас появится шанс заняться тем, о чём вы давно думали.",
+      "Этот год может удивить вас приятными переменами. Иногда лучшие события происходят неожиданно.",
+      "Вас ждут новые впечатления, интересные идеи и моменты, которые захочется запомнить.",
+      "2027 год станет хорошим поводом поверить в свои силы и сделать первый шаг к мечте.",
+      "В этом году вас могут ждать новые открытия и возможности проявить себя."
+    ];
 
-  <h2 style="margin-top:30px;color:#ffd77b">
-    С любовью, Ильзара ♡
-  </h2>
+    function nextScreen(number) {
+      document.getElementById("screen" + currentScreen).classList.remove("active");
+      currentScreen = number;
+      document.getElementById("screen" + currentScreen).classList.add("active");
 
-  <button onclick="celebrate()">Ещё немного салюта 🎇</button>
-  <footer>NEW YEAR • 2027</footer>
-</section>
-
-<!-- МУЗЫКА -->
-<audio id="music" loop>
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-
-let currentName = "";
-let scanInterval = null;
-let progress = 0;
-let scanFinished = false;
-
-const predictions = [
-  "В 2027 году тебя могут ждать новые знакомства, неожиданные возможности и события, которые изменят привычный ход вещей.",
-  "Этот год станет временем новых идей. Возможно, именно одна из них приведёт тебя к чему-то действительно большому.",
-  "Впереди немало поводов гордиться собой. Не бойся пробовать новое и замечать возможности вокруг.",
-  "2027 год может принести тебе интересные открытия, приятные сюрпризы и моменты, которые захочется запомнить.",
-  "Пусть этот год станет началом чего-то хорошего. У тебя впереди много возможностей, которые ещё предстоит открыть."
-];
-
-// ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
-
-function go(number) {
-  document.querySelector(".screen.active").classList.remove("active");
-  document.getElementById("s" + number).classList.add("active");
-
-  if (number === 2 || number === 6) {
-    celebrate();
-  }
-
-  if (number === 2) {
-    document.getElementById("music").play().catch(() => {});
-  }
-}
-
-// САЛЮТ
-
-function celebrate() {
-  const container = document.getElementById("particles");
-  const colors = ["#ffdf75", "#ff69c9", "#ffffff", "#a86bff", "#ff8c5a"];
-
-  for (let i = 0; i < 100; i++) {
-    const particle = document.createElement("div");
-
-    particle.className = "particle";
-    particle.style.left = Math.random() * 100 + "vw";
-    particle.style.top = Math.random() * 100 + "vh";
-
-    particle.style.background =
-      colors[Math.floor(Math.random() * colors.length)];
-
-    particle.style.setProperty(
-      "--x",
-      (Math.random() * 400 - 200) + "px"
-    );
-
-    particle.style.setProperty(
-      "--y",
-      (Math.random() * 400 - 200) + "px"
-    );
-
-    container.appendChild(particle);
-
-    setTimeout(() => particle.remove(), 1300);
-  }
-}
-
-// ПОИСК ЗНАЧЕНИЯ ИМЕНИ В ИНТЕРНЕТЕ
-
-async function findName() {
-  const input = document.getElementById("nameInput");
-  const meaning = document.getElementById("meaning");
-  const button = document.getElementById("searchButton");
-  const continueButton = document.getElementById("continueName");
-  const sourceLink = document.getElementById("sourceLink");
-
-  currentName = input.value.trim();
-
-  if (!currentName) {
-    meaning.textContent = "Сначала введи своё имя!";
-    return;
-  }
-
-  if (!/^[\p{L}\s'-]+$/u.test(currentName)) {
-    meaning.textContent = "Пожалуйста, введи имя буквами.";
-    return;
-  }
-
-  meaning.textContent = "🔎 Ищем информацию об имени...";
-  button.disabled = true;
-  continueButton.style.display = "none";
-  sourceLink.hidden = true;
-
-  try {
-    const searchUrl =
-      "https://ru.wiktionary.org/w/api.php" +
-      "?action=query" +
-      "&list=search" +
-      "&srsearch=" + encodeURIComponent('"' + currentName + '"') +
-      "&srnamespace=0" +
-      "&srlimit=5" +
-      "&format=json" +
-      "&origin=*";
-
-    const searchResponse = await fetch(searchUrl);
-
-    if (!searchResponse.ok) {
-      throw new Error("Ошибка поиска");
+      if (number === 6) {
+        startFireworks();
+      }
     }
 
-    const searchData = await searchResponse.json();
-    const results = searchData.query.search;
+    function showName() {
+      const input = document.getElementById("nameInput");
+      const name = input.value.trim();
 
-    if (!results || results.length === 0) {
-      meaning.textContent =
-        "К сожалению, мы не нашли статью об этом имени. Попробуйте другое написание.";
-      return;
+      if (!name) {
+        alert("Пожалуйста, напишите своё имя.");
+        input.focus();
+        return;
+      }
+
+      userName = name;
+      document.getElementById("displayName").textContent = name;
+      document.getElementById("nameGreeting").style.display = "block";
+      input.style.display = "none";
+
+      const button = document.querySelector("#screen3 > button");
+      button.style.display = "none";
     }
 
-    // Ищем совпадение с названием имени
+    document.getElementById("nameInput").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        showName();
+      }
+    });
 
-    const normalizedName = currentName.toLowerCase();
+    const holdButton = document.getElementById("holdButton");
 
-    const exactResult = results.find(item =>
-      item.title.toLowerCase() === normalizedName
-    );
+    function startScan(event) {
+      if (scanTimer !== null) return;
 
-    const chosenResult = exactResult || results[0];
-    const pageId = chosenResult.pageid;
+      event.preventDefault();
+      scanProgress = 0;
 
-    const articleUrl =
-      "https://ru.wiktionary.org/w/api.php" +
-      "?action=query" +
-      "&pageids=" + pageId +
-      "&prop=extracts" +
-      "&exintro=1" +
-      "&explaintext=1" +
-      "&format=json" +
-      "&origin=*";
+      document.getElementById("scanText").textContent = "Сканер запускается...";
 
-    const articleResponse = await fetch(articleUrl);
+      scanTimer = setInterval(() => {
+        scanProgress += 2;
 
-    if (!articleResponse.ok) {
-      throw new Error("Ошибка загрузки статьи");
+        document.getElementById("progressFill").style.width = scanProgress + "%";
+
+        if (scanProgress >= 100) {
+          clearInterval(scanTimer);
+          scanTimer = null;
+
+          document.getElementById("scanText").textContent = "Готово!";
+
+          const prediction = predictions[
+            Math.floor(Math.random() * predictions.length)
+          ];
+
+          document.getElementById("predictionText").textContent =
+            userName + ", " + prediction;
+
+          setTimeout(() => {
+            nextScreen(5);
+          }, 900);
+        }
+      }, 50);
     }
 
-    const articleData = await articleResponse.json();
-    const page = articleData.query.pages[pageId];
-    const description = page.extract;
+    function stopScan() {
+      if (scanTimer !== null && scanProgress < 100) {
+        clearInterval(scanTimer);
+        scanTimer = null;
+        scanProgress = 0;
 
-    if (!description || description.trim().length < 20) {
-      throw new Error("Информация не найдена");
+        document.getElementById("progressFill").style.width = "0%";
+        document.getElementById("scanText").textContent = "Удерживайте кнопку до завершения.";
+      }
     }
 
-    meaning.textContent =
-      "✨ Найденная информация: " +
-      description.slice(0, 700);
+    holdButton.addEventListener("pointerdown", startScan);
+    holdButton.addEventListener("pointerup", stopScan);
+    holdButton.addEventListener("pointerleave", stopScan);
+    holdButton.addEventListener("pointercancel", stopScan);
 
-    sourceLink.href =
-      "https://ru.wiktionary.org/wiki/" +
-      encodeURIComponent(chosenResult.title);
+    function startFireworks() {
+      const colors = ["#ffe6a3", "#ffb9dc", "#ffffff", "#d9a5ff"];
 
-    sourceLink.textContent =
-      "Источник: Викисловарь";
+      for (let i = 0; i < 9; i++) {
+        setTimeout(() => {
+          const x = Math.random() * window.innerWidth;
+          const y = Math.random() * window.innerHeight * 0.65;
 
-    sourceLink.hidden = false;
+          for (let j = 0; j < 24; j++) {
+            const particle = document.createElement("div");
+            particle.className = "firework";
+            particle.style.left = x + "px";
+            particle.style.top = y + "px";
+            particle.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
 
-    continueButton.style.display = "inline-block";
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 45 + Math.random() * 100;
 
-  } catch (error) {
-    meaning.textContent =
-      "Не удалось получить информацию. Возможно, статья об имени отсутствует или интернет-соединение недоступно. Попробуйте ещё раз.";
-  } finally {
-    button.disabled = false;
-  }
-}
+            particle.style.setProperty("--x", Math.cos(angle) * distance + "px");
+            particle.style.setProperty("--y", Math.sin(angle) * distance + "px");
 
-// СКАНИРОВАНИЕ ПАЛЬЦА
+            document.body.appendChild(particle);
 
-function startScan(event) {
-  if (scanInterval || scanFinished) return;
-
-  event.preventDefault();
-
-  const scanner = document.getElementById("scanner");
-
-  scanner.classList.add("scanning");
-
-  document.getElementById("scanText").textContent =
-    "Сканирование...";
-
-  progress = 0;
-
-  scanInterval = setInterval(() => {
-    progress += 100 / 30;
-
-    document.getElementById("bar").style.width =
-      Math.min(progress, 100) + "%";
-
-    if (progress >= 100) {
-      clearInterval(scanInterval);
-      scanInterval = null;
-      scanFinished = true;
-
-      scanner.classList.remove("scanning");
-
-      document.getElementById("scanText").textContent =
-        "Анализ завершён ✨";
-
-      setTimeout(showResult, 700);
+            setTimeout(() => particle.remove(), 1600);
+          }
+        }, i * 500);
+      }
     }
-  }, 100);
-}
-
-function stopScan() {
-  if (!scanInterval) return;
-
-  clearInterval(scanInterval);
-  scanInterval = null;
-  progress = 0;
-
-  document.getElementById("bar").style.width = "0%";
-
-  document.getElementById("scanText").textContent =
-    "Сканирование прервано. Попробуйте ещё раз.";
-
-  document.getElementById("scanner").classList.remove("scanning");
-}
-
-const scanner = document.getElementById("scanner");
-
-scanner.addEventListener("pointerdown", startScan);
-scanner.addEventListener("pointerup", stopScan);
-scanner.addEventListener("pointercancel", stopScan);
-
-// РЕЗУЛЬТАТ
-
-function showResult() {
-  document.getElementById("resultTitle").textContent =
-    currentName + ", твои результаты готовы!";
-
-  const prediction =
-    predictions[Math.floor(Math.random() * predictions.length)];
-
-  document.getElementById("resultMessage").textContent =
-    prediction;
-
-  document.getElementById("finalWish").textContent =
-    "И самое главное: не забывай верить в свои силы. Хорошие перемены начинаются с маленьких шагов.";
-
-  go(5);
-  celebrate();
-}
-
-</script>
-
+  </script>
 </body>
 </html>
